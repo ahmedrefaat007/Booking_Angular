@@ -26,7 +26,11 @@ export const routes: Routes = [
   },
 
   // ── Booking Engine (week-4) ────────────────────────────────────
-  // { path: 'booking', canActivate: [authGuard], loadChildren: ... },
+  {
+    path: 'booking',
+    loadChildren: () =>
+      import('./features/booking/booking.routes').then(m => m.BOOKING_ROUTES),
+  },
 
   // ── Patient Dashboard (week-5) ────────────────────────────────
   // { path: 'dashboard', canActivate: [authGuard], loadChildren: ... },

@@ -106,3 +106,25 @@ body {
 .provider-hero__info h1 { font-size: 1.375rem; font-weight: 700; color: #1e293b; margin-bottom: .25rem; }
 .provider-hero__specialty { color: #3b82f6; font-weight: 500; margin-bottom: .25rem; }
 .provider-hero__clinic, .provider-hero__rating, .provider-hero__langs { font-size: .875rem; color: #64748b; margin-bottom: .125rem; }
+
+/* ── Booking Wizard ───────────────────────────────── */
+.wizard { max-width: 640px; margin: 2rem auto; padding: 0 1.5rem; }
+.wizard__title { font-size: 1.375rem; font-weight: 700; color: #1e293b; margin-bottom: 1.5rem; }
+.wizard__step { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; }
+.wizard__step--center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.wizard__summary { margin-bottom: 1.25rem; border: 1px solid #f1f5f9; border-radius: 8px; overflow: hidden; }
+.wizard__summary-row { display: flex; justify-content: space-between; padding: .625rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: .9rem; &:last-child { border-bottom: none; } }
+.wizard__label { color: #64748b; font-weight: 500; }
+.wizard__note { margin-top: 1rem; }
+.wizard__actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem; }
+.wizard__cancel { margin-top: 1rem; }
+.wizard__confirming-title { font-size: 1.25rem; font-weight: 600; color: #1e293b; }
+.wizard__confirming-sub { color: #64748b; font-size: .9rem; }
+.wizard__result { display: flex; flex-direction: column; align-items: center; gap: .75rem; width: 100%; }
+.wizard__result-icon { font-size: 3rem; }
+.wizard__result h2 { font-size: 1.25rem; font-weight: 700; }
+.wizard__result p { color: #64748b; font-size: .9rem; }
+.wizard__result--success .wizard__result-icon { color: #059669; }
+.wizard__result--error .wizard__result-icon { color: #dc2626; }
+.wizard__result--pending .wizard__result-icon { color: #d97706; }
+.wizard__booking-id { font-size: .8rem; color: #94a3b8; font-family: monospace; }
