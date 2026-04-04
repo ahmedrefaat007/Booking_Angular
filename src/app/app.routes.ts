@@ -40,7 +40,11 @@ export const routes: Routes = [
   },
 
   // ── Notifications (week-6) ────────────────────────────────────
-  // { path: 'notifications', canActivate: [authGuard], loadChildren: ... },
+  {
+    path: 'notifications',
+    loadChildren: () =>
+      import('./features/notifications/notifications.routes').then(m => m.NOTIFICATION_ROUTES),
+  },
 
   { path: '**', redirectTo: 'auth/login' },
 ];

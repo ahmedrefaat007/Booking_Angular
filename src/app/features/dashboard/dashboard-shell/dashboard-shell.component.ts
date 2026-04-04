@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { DashboardStore } from '../dashboard.store';
+import { NotificationStore } from '../../notifications/notification.store';
 
 @Component({
   selector: 'app-dashboard-shell',
@@ -21,6 +22,19 @@ import { DashboardStore } from '../dashboard.store';
           <li>
             <a routerLink="/dashboard/profile" routerLinkActive="active" class="dashboard__nav-link">
               👤 My Profile
+            </a>
+          </li>
+          <li>
+            <a routerLink="/notifications/history" routerLinkActive="active" class="dashboard__nav-link dashboard__nav-link--notif">
+              🔔 Notifications
+              @if (notifStore.unreadCount() > 0) {
+                <span class="badge badge--danger">{{ notifStore.unreadCount() }}</span>
+              }
+            </a>
+          </li>
+          <li>
+            <a routerLink="/notifications/preferences" routerLinkActive="active" class="dashboard__nav-link">
+              ⚙️ Notif. Settings
             </a>
           </li>
           <li>
@@ -47,11 +61,13 @@ import { DashboardStore } from '../dashboard.store';
   `,
 })
 export class DashboardShellComponent implements OnInit {
-  readonly auth  = inject(AuthService);
-  readonly store = inject(DashboardStore);
+  readonly auth        = inject(AuthService);
+  readonly store       = inject(DashboardStore);
+  readonly notifStore  = inject(NotificationStore);
 
   ngOnInit(): void {
     this.store.loadAppointments();
     this.store.loadProfile();
+    this.notifStore.loadNotifications();
   }
 }
