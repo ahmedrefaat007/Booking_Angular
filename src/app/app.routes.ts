@@ -1,12 +1,10 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
 
 /**
  * Top-level lazy routes for HealthBooking.
  * Each feature is independently bundled — the user only downloads
  * the code for the page they navigate to (code splitting).
- *
- * authGuard will be applied to protected routes in week-2.
- * Feature routes are added progressively each week.
  */
 export const routes: Routes = [
   {
@@ -15,20 +13,23 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   // ── Auth (week-2) ──────────────────────────────────────────────
-  // { path: 'auth', loadChildren: () => import('./features/auth/auth.routes').then(m => m.authRoutes) },
+  {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes').then(m => m.authRoutes),
+  },
 
   // ── Slot Discovery (week-3) ────────────────────────────────────
-  // { path: 'providers', loadChildren: ... },
+  // { path: 'providers', canActivate: [authGuard], loadChildren: ... },
 
   // ── Booking Engine (week-4) ────────────────────────────────────
-  // { path: 'booking', loadChildren: ... },
+  // { path: 'booking', canActivate: [authGuard], loadChildren: ... },
 
   // ── Patient Dashboard (week-5) ────────────────────────────────
-  // { path: 'dashboard', loadChildren: ... },
+  // { path: 'dashboard', canActivate: [authGuard], loadChildren: ... },
 
   // ── Notifications (week-6) ────────────────────────────────────
-  // { path: 'notifications', loadChildren: ... },
+  // { path: 'notifications', canActivate: [authGuard], loadChildren: ... },
 
-  { path: '**', redirectTo: 'dashboard' },
+  { path: '**', redirectTo: 'auth/login' },
 ];
 
