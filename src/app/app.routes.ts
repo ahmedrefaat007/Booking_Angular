@@ -19,7 +19,11 @@ export const routes: Routes = [
   },
 
   // ── Slot Discovery (week-3) ────────────────────────────────────
-  // { path: 'providers', canActivate: [authGuard], loadChildren: ... },
+  {
+    path: 'providers',
+    loadChildren: () =>
+      import('./features/slot-discovery/slot-discovery.routes').then(m => m.SLOT_DISCOVERY_ROUTES),
+  },
 
   // ── Booking Engine (week-4) ────────────────────────────────────
   // { path: 'booking', canActivate: [authGuard], loadChildren: ... },
