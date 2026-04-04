@@ -1,0 +1,71 @@
+<section class="search-page">
+  <aside class="search-page__filters">
+    <h2 class="search-page__title">Find a Provider</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSearch()" class="search-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" class="form-control" placeholder="Dr. Smith…" />
+      </div>
+
+      <div class="form-group">
+        <label for="specialty">Specialty</label>
+        <select id="specialty" formControlName="specialty" class="form-control">
+          <option value="">All specialties</option>
+          @for (s of SPECIALTIES; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City</label>
+        <input id="city" type="text" formControlName="city" class="form-control" placeholder="Cairo, Alexandria…" />
+      </div>
+
+      <div class="form-group">
+        <label for="locationType">Visit type</label>
+        <select id="locationType" formControlName="locationType" class="form-control">
+          <option value="any">In-person or Telehealth</option>
+          <option value="in-person">In-person only</option>
+          <option value="telehealth">Telehealth only</option>
+        </select>
+      </div>
+
+      <div class="form-group form-group--checkbox">
+        <input id="newPatients" type="checkbox" formControlName="acceptsNewPatients" />
+        <label for="newPatients">Accepting new patients</label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full" [disabled]="store.loadingProviders()">
+        @if (store.loadingProviders()) { <app-spinner size="sm" /> } @else { Search }
+      </button>
+    </form>
+  </aside>
+
+  <main class="search-page__results">
+    @if (store.loadingProviders() && store.providers().length === 0) {
+      <div class="search-page__loading">
+        <app-spinner size="lg" />
+      </div>
+    }
+
+    @if (!store.loadingProviders() && store.providers().length === 0) {
+      <p class="search-page__empty">No providers found matching your criteria.</p>
+    }
+
+    <div class="provider-grid">
+      @for (provider of store.providers(); track provider.id) {
+        <app-provider-card [provider]="provider" (selected)="onProviderSelected($event)" />
+      }
+    </div>
+
+    @if (store.hasMore()) {
+      <div class="search-page__load-more">
+        <button class="btn btn--secondary" (click)="onLoadMore()" [disabled]="store.loadingProviders()">
+          @if (store.loadingProviders()) { <app-spinner size="sm" /> } @else { Load more }
+        </button>
+      </div>
+    }
+  </main>
+</section>

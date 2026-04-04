@@ -1,0 +1,46 @@
+<div class="detail-page">
+  <a routerLink="/providers" class="detail-page__back">&larr; Back to search</a>
+
+  @if (store.loadingSlots() && !store.selectedProvider()) {
+    <div class="detail-page__loading"><app-spinner size="lg" /></div>
+  }
+
+  @if (store.selectedProvider(); as provider) {
+    <header class="detail-page__header">
+      <div class="provider-hero">
+        @if (provider.photoUrl) {
+          <img class="provider-hero__photo" [src]="provider.photoUrl"
+               [alt]="provider.firstName + ' ' + provider.lastName" />
+        } @else {
+          <div class="provider-hero__initials">
+            {{ provider.firstName.charAt(0) }}{{ provider.lastName.charAt(0) }}
+          </div>
+        }
+        <div class="provider-hero__info">
+          <h1>Dr. {{ provider.firstName }} {{ provider.lastName }}</h1>
+          <p class="provider-hero__specialty">{{ provider.specialty }}
+            @if (provider.subSpecialty) { &nbsp;·&nbsp;{{ provider.subSpecialty }} }
+          </p>
+          <p class="provider-hero__clinic">{{ provider.clinicName }} &mdash; {{ provider.clinicAddress }}, {{ provider.city }}</p>
+          <p class="provider-hero__rating">★ {{ provider.rating }} ({{ provider.reviewCount }} reviews)</p>
+          @if (provider.languages.length) {
+            <p class="provider-hero__langs">Languages: {{ provider.languages.join(', ') }}</p>
+          }
+        </div>
+      </div>
+    </header>
+
+    <section class="detail-page__slots">
+      <h2>Available Appointments</h2>
+
+      @if (store.loadingSlots()) {
+        <app-spinner size="md" />
+      } @else {
+        <app-slot-calendar
+          [days]="store.slotDays()"
+          [selectedSlotId]="store.selectedSlot()?.id ?? null"
+          (slotSelected)="onSlotSelected($event)" />
+      }
+    </section>
+  }
+</div>
