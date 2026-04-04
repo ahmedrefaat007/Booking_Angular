@@ -1,0 +1,94 @@
+<div class="profile-page">
+  <div class="profile-page__header">
+    <h1 class="profile-page__title">My Profile</h1>
+    @if (!store.editingProfile()) {
+      <button class="btn btn--secondary" (click)="onEdit()">Edit</button>
+    }
+  </div>
+
+  @if (store.loadingProfile()) {
+    <app-spinner size="lg" />
+  }
+
+  @if (!store.loadingProfile() && store.profile()) {
+
+    @if (!store.editingProfile()) {
+      <!-- View mode -->
+      <div class="profile-view">
+        <div class="profile-view__row">
+          <span class="profile-view__label">Name</span>
+          <span>{{ store.profile()!.firstName }} {{ store.profile()!.lastName }}</span>
+        </div>
+        <div class="profile-view__row">
+          <span class="profile-view__label">Email</span>
+          <span>{{ store.profile()!.email }}</span>
+        </div>
+        @if (store.profile()!.phoneNumber) {
+          <div class="profile-view__row">
+            <span class="profile-view__label">Phone</span>
+            <span>{{ store.profile()!.phoneNumber }}</span>
+          </div>
+        }
+        @if (store.profile()!.dateOfBirth) {
+          <div class="profile-view__row">
+            <span class="profile-view__label">Date of birth</span>
+            <span>{{ store.profile()!.dateOfBirth }}</span>
+          </div>
+        }
+        @if (store.profile()!.insuranceProvider) {
+          <div class="profile-view__row">
+            <span class="profile-view__label">Insurance</span>
+            <span>{{ store.profile()!.insuranceProvider }} — {{ store.profile()!.insuranceMemberId }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- Edit mode -->
+      <form [formGroup]="form" (ngSubmit)="onSave()" class="profile-form">
+        <div class="profile-form__row">
+          <div class="form-group">
+            <label for="firstName">First name</label>
+            <input id="firstName" type="text" formControlName="firstName" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last name</label>
+            <input id="lastName" type="text" formControlName="lastName" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone number</label>
+          <input id="phoneNumber" type="tel" formControlName="phoneNumber" class="form-control" placeholder="+20 xxx xxx xxxx" />
+        </div>
+
+        <div class="profile-form__row">
+          <div class="form-group">
+            <label for="insuranceProvider">Insurance provider</label>
+            <input id="insuranceProvider" type="text" formControlName="insuranceProvider" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="insuranceMemberId">Member ID</label>
+            <input id="insuranceMemberId" type="text" formControlName="insuranceMemberId" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="preferredLanguage">Preferred language</label>
+          <select id="preferredLanguage" formControlName="preferredLanguage" class="form-control">
+            <option value="">Select…</option>
+            <option value="ar">Arabic</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+          </select>
+        </div>
+
+        <div class="profile-form__actions">
+          <button type="button" class="btn btn--secondary" (click)="onCancel()">Cancel</button>
+          <button type="submit" class="btn btn--primary" [disabled]="form.invalid || store.savingProfile()">
+            @if (store.savingProfile()) { <app-spinner size="sm" /> } @else { Save changes }
+          </button>
+        </div>
+      </form>
+    }
+  }
+</div>
