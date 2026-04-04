@@ -33,7 +33,11 @@ export const routes: Routes = [
   },
 
   // ── Patient Dashboard (week-5) ────────────────────────────────
-  // { path: 'dashboard', canActivate: [authGuard], loadChildren: ... },
+  {
+    path: 'dashboard',
+    loadChildren: () =>
+      import('./features/dashboard/dashboard.routes').then(m => m.DASHBOARD_ROUTES),
+  },
 
   // ── Notifications (week-6) ────────────────────────────────────
   // { path: 'notifications', canActivate: [authGuard], loadChildren: ... },

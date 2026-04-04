@@ -1,0 +1,62 @@
+<div class="appt-history">
+  <div class="appt-history__header">
+    <h1 class="appt-history__title">My Appointments</h1>
+    <a routerLink="/providers" class="btn btn--primary">+ Book new</a>
+  </div>
+
+  <!-- Tabs -->
+  <div class="appt-history__tabs" role="tablist">
+    @for (tab of tabs; track tab.id) {
+      <button
+        role="tab"
+        class="appt-history__tab"
+        [class.appt-history__tab--active]="store.activeTab() === tab.id"
+        [attr.aria-selected]="store.activeTab() === tab.id"
+        (click)="store.setTab(tab.id)">
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  @if (store.loadingAppointments()) {
+    <div class="appt-history__loading"><app-spinner size="lg" /></div>
+  } @else if (visibleAppointments.length === 0) {
+    <p class="appt-history__empty">
+      @if (store.activeTab() === 'upcoming') {
+        No upcoming appointments. <a routerLink="/providers">Find a provider →</a>
+      } @else {
+        No {{ store.activeTab() }} appointments.
+      }
+    </p>
+  } @else {
+    <ul class="appt-list" role="list">
+      @for (appt of visibleAppointments; track appt.bookingId) {
+        <li class="appt-card" [class.appt-card--cancelling]="store.cancellingId() === appt.bookingId">
+          <div class="appt-card__info">
+            <h3 class="appt-card__provider">{{ appt.providerName }}</h3>
+            <p class="appt-card__specialty">{{ appt.specialty }} · {{ appt.clinicName }}, {{ appt.city }}</p>
+            <p class="appt-card__time">{{ appt.startTimeUtc | date:'EEEE, MMMM d, y — h:mm a' }}</p>
+            <p class="appt-card__type">
+              {{ appt.locationType === 'telehealth' ? '📹 Telehealth' : '🏥 In-person' }}
+            </p>
+            @if (appt.teleHealthUrl && appt.locationType === 'telehealth') {
+              <a [href]="appt.teleHealthUrl" target="_blank" rel="noopener noreferrer"
+                 class="appt-card__join-link">Join call →</a>
+            }
+          </div>
+
+          @if (store.activeTab() === 'upcoming') {
+            <div class="appt-card__actions">
+              @if (store.cancellingId() === appt.bookingId) {
+                <app-spinner size="sm" />
+              } @else {
+                <button class="btn btn--secondary appt-card__cancel"
+                  (click)="onCancel(appt.bookingId)">Cancel</button>
+              }
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>
