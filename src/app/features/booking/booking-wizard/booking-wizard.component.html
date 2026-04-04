@@ -1,0 +1,106 @@
+<div class="wizard">
+  <!-- ── STEP: REVIEW ─────────────────────────────────────────────── -->
+  @if (store.step() === 'review') {
+    <section class="wizard__step">
+      <h1 class="wizard__title">Review your appointment</h1>
+
+      @if (store.selectedProvider(); as provider) {
+        <div class="wizard__summary">
+          <div class="wizard__summary-row">
+            <span class="wizard__label">Provider</span>
+            <span>Dr. {{ provider.firstName }} {{ provider.lastName }}</span>
+          </div>
+          <div class="wizard__summary-row">
+            <span class="wizard__label">Specialty</span>
+            <span>{{ provider.specialty }}</span>
+          </div>
+          <div class="wizard__summary-row">
+            <span class="wizard__label">Clinic</span>
+            <span>{{ provider.clinicName }}, {{ provider.city }}</span>
+          </div>
+        </div>
+      }
+
+      @if (store.selectedSlot(); as slot) {
+        <div class="wizard__summary">
+          <div class="wizard__summary-row">
+            <span class="wizard__label">Date & Time</span>
+            <span>{{ slot.startTimeUtc | date:'EEEE, MMMM d, y — h:mm a' }}</span>
+          </div>
+          <div class="wizard__summary-row">
+            <span class="wizard__label">Duration</span>
+            <span>{{ slot.durationMinutes }} minutes</span>
+          </div>
+          <div class="wizard__summary-row">
+            <span class="wizard__label">Type</span>
+            <span>{{ slot.locationType === 'telehealth' ? '📹 Telehealth' : '🏥 In-person' }}</span>
+          </div>
+        </div>
+      }
+
+      <div class="form-group wizard__note">
+        <label for="patientNote">Note for provider (optional)</label>
+        <textarea id="patientNote" class="form-control" rows="3"
+          placeholder="Reason for visit, symptoms, questions…"
+          [value]="store.patientNote()"
+          (input)="onNoteChange($any($event.target).value)"></textarea>
+      </div>
+
+      <div class="wizard__actions">
+        <button class="btn btn--secondary" (click)="onBookAgain()">← Change slot</button>
+        <button class="btn btn--primary" (click)="onConfirm()">Confirm booking</button>
+      </div>
+    </section>
+  }
+
+  <!-- ── STEP: CONFIRMING ─────────────────────────────────────────── -->
+  @if (store.step() === 'confirming') {
+    <section class="wizard__step wizard__step--center">
+      <app-spinner size="lg" />
+      <h2 class="wizard__confirming-title">Confirming your appointment…</h2>
+      <p class="wizard__confirming-sub">
+        This may take a few moments while we reserve your slot.
+      </p>
+      <button class="btn btn--secondary wizard__cancel" (click)="onCancel()">
+        Cancel
+      </button>
+    </section>
+  }
+
+  <!-- ── STEP: RESULT ─────────────────────────────────────────────── -->
+  @if (store.step() === 'result') {
+    <section class="wizard__step wizard__step--center">
+
+      @if (store.status() === 'confirmed') {
+        <div class="wizard__result wizard__result--success">
+          <span class="wizard__result-icon">✓</span>
+          <h2>Appointment Confirmed!</h2>
+          @if (store.booking(); as b) {
+            <p>{{ b.providerName }} · {{ b.startTimeUtc | date:'MMMM d, y — h:mm a' }}</p>
+            <p class="wizard__booking-id">Booking #{{ b.bookingId.slice(0, 8).toUpperCase() }}</p>
+          }
+          <button class="btn btn--primary" routerLink="/dashboard">Go to My Appointments</button>
+        </div>
+      }
+
+      @if (store.status() === 'failed') {
+        <div class="wizard__result wizard__result--error">
+          <span class="wizard__result-icon">✕</span>
+          <h2>Booking Failed</h2>
+          <p>{{ store.errorMessage() }}</p>
+          <button class="btn btn--primary" (click)="onBookAgain()">Search again</button>
+        </div>
+      }
+
+      @if (store.status() === 'pending_saga') {
+        <div class="wizard__result wizard__result--pending">
+          <span class="wizard__result-icon">⏳</span>
+          <h2>Still Processing</h2>
+          <p>{{ store.errorMessage() }}</p>
+          <button class="btn btn--secondary" routerLink="/dashboard">View My Appointments</button>
+        </div>
+      }
+
+    </section>
+  }
+</div>
