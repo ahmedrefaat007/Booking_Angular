@@ -46,6 +46,39 @@ export const routes: Routes = [
       import('./features/notifications/notifications.routes').then(m => m.NOTIFICATION_ROUTES),
   },
 
-  { path: '**', redirectTo: 'auth/login' },
+  // ── Provider Portal ───────────────────────────────────────────
+  {
+    path: 'provider',
+    loadChildren: () =>
+      import('./features/provider/provider.routes').then(m => m.PROVIDER_ROUTES),
+  },
+
+  // ── Admin Portal ──────────────────────────────────────────────
+  {
+    path: 'admin',
+    loadChildren: () =>
+      import('./features/admin/admin.routes').then(m => m.ADMIN_ROUTES),
+  },
+
+  // ── Error pages ───────────────────────────────────────────────
+  {
+    path: 'forbidden',
+    loadComponent: () =>
+      import('./shared/pages/forbidden/forbidden.component').then(m => m.ForbiddenComponent),
+  },
+  {
+    path: 'error',
+    loadComponent: () =>
+      import('./shared/pages/server-error/server-error.component').then(
+        m => m.ServerErrorComponent,
+      ),
+  },
+
+  // 404 catch-all
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./shared/pages/not-found/not-found.component').then(m => m.NotFoundComponent),
+  },
 ];
 

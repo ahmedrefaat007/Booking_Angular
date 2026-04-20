@@ -15,6 +15,14 @@ export const authRoutes: Routes = [
       import('./register/register.component').then(m => m.RegisterComponent),
   },
   {
+    path: 'register-provider',
+    canActivate: [noAuthGuard],
+    loadComponent: () =>
+      import('./register-provider/register-provider.component').then(
+        m => m.RegisterProviderComponent,
+      ),
+  },
+  {
     path: 'callback',
     loadComponent: () =>
       import('./callback/oidc-callback.component').then(m => m.OidcCallbackComponent),

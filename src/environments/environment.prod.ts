@@ -1,4 +1,11 @@
-import { AppEnvironment } from './environment';
+interface AppEnvironment {
+  production: boolean;
+  apiBaseUrl: string;
+  identityServerUrl: string;
+  clientId: string;
+  scopes: string;
+  authFlow: 'ropc' | 'pkce';
+}
 
 export const environment: AppEnvironment = {
   production: true,
